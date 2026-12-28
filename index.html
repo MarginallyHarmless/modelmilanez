@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FACE-MAN Arcade</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="arcade-cabinet" aria-label="Face-Man Arcade Game">
+      <header class="hud-top">
+        <div class="hud-stat">
+          <span class="hud-label">Score</span>
+          <span id="scoreVal" class="hud-value">00000</span>
+        </div>
+        <div class="hud-stat center">
+          <span class="hud-label">High Score</span>
+          <span id="highScoreVal" class="hud-value highlight">00000</span>
+        </div>
+        <div class="hud-stat right">
+          <span class="hud-label">Level</span>
+          <span id="levelVal" class="hud-value">1</span>
+        </div>
+      </header>
+
+      <div class="canvas-stage">
+        <canvas id="gameCanvas" width="896" height="992"></canvas>
+
+        <div id="overlay" class="overlay">
+          <div class="preview-badge" aria-hidden="true">
+            <canvas id="previewCanvas" width="220" height="220"></canvas>
+          </div>
+          <h1 id="overlayTitle" class="overlay-title">FACE-MAN</h1>
+          <p id="overlaySubtitle" class="overlay-subtitle">
+            Chomp every pellet, grab power orbs to turn the tables on the ghosts, and rack up a high score!
+          </p>
+          <button id="startBtn" class="btn-primary" type="button">Start Game</button>
+        </div>
+      </div>
+
+      <footer class="hud-bottom">
+        <div id="livesRow" class="lives-row" aria-label="Remaining lives"></div>
+        <div class="hint-inline">
+          <span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> / <kbd>WASD</kbd></span>
+          <span><kbd>P</kbd> Pause</span>
+          <span><kbd>M</kbd> Mute</span>
+          <span><kbd>F</kbd> Fullscreen</span>
+        </div>
+        <div class="controls-bar">
+          <button id="pauseBtn" class="btn-icon" type="button">Pause</button>
+          <button id="muteBtn" class="btn-icon" type="button">Sound: On</button>
+          <button id="fullscreenBtn" class="btn-icon" type="button">Fullscreen</button>
+          <button id="restartBtn" class="btn-icon" type="button">Restart</button>
+        </div>
+      </footer>
+
+      <div class="dpad" aria-label="On-screen directional controls">
+        <button class="dpad-btn dpad-up" data-dir="UP" type="button" aria-label="Up">▲</button>
+        <button class="dpad-btn dpad-left" data-dir="LEFT" type="button" aria-label="Left">◀</button>
+        <button class="dpad-btn dpad-down" data-dir="DOWN" type="button" aria-label="Down">▼</button>
+        <button class="dpad-btn dpad-right" data-dir="RIGHT" type="button" aria-label="Right">▶</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="sprites.js"></script>
+  <script src="audio.js"></script>
+  <script src="maze.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
