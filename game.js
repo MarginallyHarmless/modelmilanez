@@ -1256,8 +1256,8 @@
     const cycle = (state.elapsed * 2.4) % 1;
     for (let i = 0; i < 3; i++) {
       const t = (cycle + i / 3) % 1;
-      const px = pw * (0.96 - t * 0.36);
-      const py = ph * 0.58;
+      const px = pw * (0.96 - t * 0.34);
+      const py = ph * 0.645;
       const alpha = t > 0.85 ? (1 - t) / 0.15 : 1;
       previewCtx.save();
       previewCtx.globalAlpha = alpha;
